@@ -18,6 +18,33 @@ app.get("/", function (req, res) {
   res.sendFile(__dirname + '/views/index.html');
 });
 
+app.get("/api", function (req, res) {
+  res.json({
+    unix: Date.now(),
+    utc: new Date().toUTCString(),
+  })
+})
+
+app.get("/api/:date", function (req, res) {
+  try {
+    let { date } = req.params;
+    if (!isNaN(date)) {
+      date = parseInt(date)
+    }
+
+    const d = new Date(date)
+    if (d.toString() === "Invalid Date") throw new Error;
+
+    res.json({
+      unix: d.getTime(),
+      utc: d.toUTCString(),
+    })
+  } catch {
+    res.json({
+      error: "Invalid Date"
+    })
+  }
+})
 
 // your first API endpoint... 
 app.get("/api/hello", function (req, res) {
